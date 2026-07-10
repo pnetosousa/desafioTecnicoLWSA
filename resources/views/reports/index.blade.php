@@ -108,8 +108,8 @@
     </table>
 
     <footer>
-        Gere/atualize os relatórios com <code>php artisan reports:generate</code> e processe novos logs com
-        <code>php artisan logs:process {path}</code>.
+        Para gerar/atualizar os relatórios use: <code>php artisan reports:generate</code><br>
+        Para processar novos logs use: <code>php artisan logs:process {path}</code>.
     </footer>
 </div>
 </body>

@@ -82,7 +82,7 @@ final class JsonGatewayLogEntryParser implements LogEntryParser
             ? $startedAt / 1000
             : $startedAt;
 
-        return CarbonImmutable::createFromTimestamp((int) $seconds, 'UTC');
+        return CarbonImmutable::createFromTimestamp((int) $seconds, config('app.timezone'));
     }
 
     private function stringOrNull(mixed $value): ?string
