@@ -24,7 +24,13 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(LogLineReader::class, StreamLogLineReader::class);
-        $this->app->bind(LogEntryParser::class, JsonGatewayLogEntryParser::class);
+
+        $this->app->bind(LogEntryParser::class, function ($app) {
+            return new JsonGatewayLogEntryParser(
+                timezone: (string) config('app.timezone', 'UTC'),
+            );
+        });
+
         $this->app->bind(GatewayLogRepository::class, EloquentGatewayLogRepository::class);
         $this->app->bind(LogIngestionStateStore::class, EloquentLogIngestionStateStore::class);
 

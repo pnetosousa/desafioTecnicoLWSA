@@ -24,6 +24,10 @@ final class JsonGatewayLogEntryParser implements LogEntryParser
      */
     private const float MILLISECONDS_THRESHOLD = 1e11;
 
+    public function __construct(
+        private readonly string $timezone = 'UTC',
+    ) {}
+
     public function parse(string $rawJsonLine): GatewayLogEntry
     {
         $data = json_decode($rawJsonLine, true);
@@ -82,7 +86,7 @@ final class JsonGatewayLogEntryParser implements LogEntryParser
             ? $startedAt / 1000
             : $startedAt;
 
-        return CarbonImmutable::createFromTimestamp((int) $seconds, config('app.timezone'));
+        return CarbonImmutable::createFromTimestamp((int) $seconds, $this->timezone);
     }
 
     private function stringOrNull(mixed $value): ?string

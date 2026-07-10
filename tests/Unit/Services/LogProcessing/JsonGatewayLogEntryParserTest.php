@@ -15,7 +15,7 @@ class JsonGatewayLogEntryParserTest extends TestCase
     {
         parent::setUp();
 
-        $this->parser = new JsonGatewayLogEntryParser;
+        $this->parser = new JsonGatewayLogEntryParser(timezone: 'America/Sao_Paulo');
     }
 
     #[Test]
@@ -84,6 +84,18 @@ class JsonGatewayLogEntryParserTest extends TestCase
         self::assertNull($entry->consumerId);
         self::assertNull($entry->serviceName);
         self::assertNull($entry->responseStatus);
+    }
+
+    #[Test]
+    public function converts_started_at_to_the_configured_timezone(): void
+    {
+        // 1566660387 = 2019-08-24 15:26:27 UTC = 2019-08-24 12:26:27 America/Sao_Paulo (UTC-3).
+        $entry = $this->parser->parse(json_encode(['started_at' => 1566660387]));
+
+        self::assertSame('2019-08-24 12:26:27', $entry->createdAt->format('Y-m-d H:i:s'));
+        self::assertSame('America/Sao_Paulo', $entry->createdAt->timezoneName);
+        // O instante (epoch) é o mesmo independentemente do timezone de exibição.
+        self::assertSame(1566660387, $entry->createdAt->getTimestamp());
     }
 
     #[Test]
