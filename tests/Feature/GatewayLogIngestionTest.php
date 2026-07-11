@@ -27,6 +27,16 @@ class GatewayLogIngestionTest extends TestCase
     }
 
     #[Test]
+    public function command_fails_gracefully_when_the_file_does_not_exist(): void
+    {
+        $exitCode = Artisan::call('logs:process', ['path' => '/does/not/exist.txt']);
+
+        self::assertSame(1, $exitCode);
+        self::assertStringContainsString('não encontrado', Artisan::output());
+        self::assertSame(0, GatewayLog::query()->count());
+    }
+
+    #[Test]
     public function processes_the_full_real_log_file_and_persists_every_valid_line(): void
     {
         $path = $this->realLogsPath();

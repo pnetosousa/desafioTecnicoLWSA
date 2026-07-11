@@ -18,6 +18,10 @@
         </include>
     </source>
     <php>
+        <!-- A suíte processa o logs.txt real (100k linhas) mais de uma vez no mesmo
+             processo PHP; o memory_limit padrão de muitos php.ini (128M) não sobra o
+             suficiente depois disso, então é fixado aqui para a suíte ser autossuficiente. -->
+        <ini name="memory_limit" value="512M"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
