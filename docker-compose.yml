@@ -30,7 +30,7 @@ services:
       MYSQL_PASSWORD: gateway_secret
       MYSQL_ROOT_PASSWORD: root_secret
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
