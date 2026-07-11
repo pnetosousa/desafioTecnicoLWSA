@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gateway Log Processor — Relatórios</title>
+    <title>Teste LWSA - Paulo Neto</title>
     <style>
         :root {
             color-scheme: light dark;
@@ -48,12 +48,17 @@
         .empty { color: var(--muted); }
         code { background: rgba(255,255,255,0.06); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.85em; }
         footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.8rem; }
+        footer p { margin: 0 0 0.5rem; }
+        footer ol { margin: 0; padding-left: 1.25rem; }
+        footer li { margin-bottom: 0.5rem; line-height: 1.5; }
+        footer li:last-child { margin-bottom: 0; }
+        footer strong { color: var(--text); }
     </style>
 </head>
 <body>
 <div class="wrap">
-    <h1>Gateway Log Processor</h1>
-    <p class="subtitle">Processamento incremental de logs e relatórios CSV do API Gateway.</p>
+    <h1>Processador Incremental de Logs e Gerador de Relatórios (CSV)</h1>
+    <p class="subtitle"> Criado em 10/07/2026 por <a href="https://www.linkedin.com/in/pauloneto-sousa/" target="_blank">Paulo Neto</a></p>
 
     <div class="cards">
         <div class="card">
@@ -69,7 +74,7 @@
             <div class="value">{{ number_format($summary['distinct_services']) }}</div>
         </div>
         <div class="card">
-            <div class="label">Última ingestão</div>
+            <div class="label">Última Atualização</div>
             <div class="value" style="font-size: 1.1rem;">{{ $summary['last_processed_at'] ?? '—' }}</div>
         </div>
     </div>
@@ -108,8 +113,17 @@
     </table>
 
     <footer>
-        Para gerar/atualizar os relatórios use: <code>php artisan reports:generate</code><br>
-        Para processar novos logs use: <code>php artisan logs:process {path}</code>.
+        <li>
+            <code>docker compose exec app php artisan logs:process logs.txt/logs.txt</code> > lê o arquivo de log e
+            <strong>grava as linhas novas no banco</strong> (ingestão incremental;
+            roda de novo e só processa o que ainda não tinha sido lido).
+        </li>
+        <li>
+            <code>docker compose exec app php artisan reports:generate</code> > lê o que
+            <strong>já está no banco</strong> e gera os 3 CSVs agregados. Não olha o
+            arquivo de log; se você adicionou linhas novas e não rodou
+            <code>logs:process</code> de novo, elas não aparecem no relatório.
+        </li>
     </footer>
 </div>
 </body>
