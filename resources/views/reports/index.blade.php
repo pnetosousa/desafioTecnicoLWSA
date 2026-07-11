@@ -113,17 +113,19 @@
     </table>
 
     <footer>
-        <li>
-            <code>docker compose exec app php artisan logs:process logs.txt/logs.txt</code> > lê o arquivo de log e
-            <strong>grava as linhas novas no banco</strong> (ingestão incremental;
-            roda de novo e só processa o que ainda não tinha sido lido).
-        </li>
-        <li>
-            <code>docker compose exec app php artisan reports:generate</code> > lê o que
-            <strong>já está no banco</strong> e gera os 3 CSVs agregados. Não olha o
-            arquivo de log; se você adicionou linhas novas e não rodou
-            <code>logs:process</code> de novo, elas não aparecem no relatório.
-        </li>
+        <ol>
+            <li>
+                <code>docker compose exec app php artisan logs:process logs.txt/logs.txt</code> — lê o arquivo de log e
+                <strong>grava as linhas novas no banco</strong> (ingestão incremental;
+                roda de novo e só processa o que ainda não tinha sido lido).
+            </li>
+            <li>
+                <code>docker compose exec app php artisan reports:generate</code> — lê o que
+                <strong>já está no banco</strong> e gera os 3 CSVs agregados. Não olha o
+                arquivo de log; se você adicionou linhas novas e não rodou
+                <code>logs:process</code> de novo, elas não aparecem no relatório.
+            </li>
+        </ol>
     </footer>
 </div>
 </body>
