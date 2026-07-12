@@ -105,26 +105,26 @@ ingestão ponta a ponta e o comportamento incremental — não uma amostra reduz
 de testes unitários para o parser, o leitor de arquivo e o writer de CSV.
 
 Como o container de produção é construído com `composer install --no-dev`, os testes
-não rodam dentro dele (não há PHPUnit lá por design). Para rodar a suíte:
+não rodam dentro dele (não há PHPUnit lá por design). Para rodar a suíte, localmente
+no host (fora do Docker):
 
 ```bash
 composer install   # instala dependências, incluindo as de desenvolvimento
-vendor/bin/phpunit
+php artisan test
 ```
 
 Por padrão os testes rodam em SQLite em memória (`phpunit.xml`), então não é preciso
 subir o MySQL do Docker para testar. Os testes que dependem do `logs.txt` real são
-puladas automaticamente (`markTestSkipped`) se o arquivo não existir em
+pulados automaticamente (`markTestSkipped`) se o arquivo não existir em
 `logs.txt/logs.txt`.
 
-> **`vendor/bin/phpunit` em vez de `php artisan test`:** o comando `artisan test`
-> (via `nunomaduro/collision`) roda o PHPUnit num **processo filho separado**. Se a
-> extensão `pdo_sqlite` do seu PHP não estiver habilitada por padrão no `php.ini`
-> (comum em instalações Windows, onde o `.dll` existe mas não vem ativado), `artisan
-> test` falha com `could not find driver` mesmo passando `-d extension=pdo_sqlite`
-> na linha de comando — a flag não é herdada pelo subprocesso. `vendor/bin/phpunit`
-> roda no mesmo processo, então a flag funciona:
-> `php -d extension=pdo_sqlite vendor/bin/phpunit`.
+> **Erro `could not find driver` (SQLite)?** Sua instalação de PHP tem a extensão
+> `pdo_sqlite` desabilitada — comum em builds Windows, onde o `.dll` existe em
+> `ext/` mas não vem ativado no `php.ini` por padrão. Descomente (ou adicione) a
+> linha `extension=pdo_sqlite` no seu `php.ini` e reinicie o terminal. Alternativa
+> sem editar o `php.ini`: rode `php -d extension=pdo_sqlite vendor/bin/phpunit`
+> diretamente — **não** `php -d extension=pdo_sqlite artisan test`, pois esse
+> comando roda o PHPUnit num processo filho que não herda a flag `-d`.
 
 ## Decisões de projeto
 
