@@ -1,4 +1,4 @@
-# Gateway Log Processor
+# Processador Incremental de Logs e Gerador de Relatórios (CSV)
 
 Serviço em Laravel que processa **incrementalmente** os logs NDJSON do API Gateway,
 persiste cada requisição em MySQL com timestamp de geração (`created_at`) e de
@@ -109,13 +109,22 @@ não rodam dentro dele (não há PHPUnit lá por design). Para rodar a suíte:
 
 ```bash
 composer install   # instala dependências, incluindo as de desenvolvimento
-php artisan test
+vendor/bin/phpunit
 ```
 
 Por padrão os testes rodam em SQLite em memória (`phpunit.xml`), então não é preciso
 subir o MySQL do Docker para testar. Os testes que dependem do `logs.txt` real são
 puladas automaticamente (`markTestSkipped`) se o arquivo não existir em
 `logs.txt/logs.txt`.
+
+> **`vendor/bin/phpunit` em vez de `php artisan test`:** o comando `artisan test`
+> (via `nunomaduro/collision`) roda o PHPUnit num **processo filho separado**. Se a
+> extensão `pdo_sqlite` do seu PHP não estiver habilitada por padrão no `php.ini`
+> (comum em instalações Windows, onde o `.dll` existe mas não vem ativado), `artisan
+> test` falha com `could not find driver` mesmo passando `-d extension=pdo_sqlite`
+> na linha de comando — a flag não é herdada pelo subprocesso. `vendor/bin/phpunit`
+> roda no mesmo processo, então a flag funciona:
+> `php -d extension=pdo_sqlite vendor/bin/phpunit`.
 
 ## Decisões de projeto
 
